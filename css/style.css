@@ -1244,6 +1244,7 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 /* ---------- 响应式 ---------- */
 @media (max-width: 680px) {
   #app { padding-left: 13px; padding-right: 13px; }
+  .version-btn { display: none; }
   .brand-title { font-size: 16px; }
   .brand-title small { display: none; }
   .brand-logo { width: 40px; height: 40px; font-size: 20px; border-radius: 12px; }

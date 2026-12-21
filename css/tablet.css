@@ -1,0 +1,195 @@
+/* ============================================================
+   平板版（iPad）专用布局
+   - 题目区与草稿纸固定左右分栏（700px 以上，含竖屏）
+   - 更大的触控目标与题面字号
+   - 进入做题页自动展开右侧草稿纸
+   ============================================================ */
+:root {
+  --tablet-scratch: min(44vw, 480px);
+}
+
+body.tablet-version {
+  font-size: 16px;
+}
+
+body.tablet-version #app {
+  max-width: 1240px;
+  padding-left: 22px;
+  padding-right: 22px;
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+body.tablet-version .topbar-row {
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+
+body.tablet-version .brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  font-size: 24px;
+}
+
+body.tablet-version .brand-title {
+  font-size: 20px;
+}
+
+body.tablet-version .brand-sub {
+  font-size: 13px;
+}
+
+body.tablet-version .icon-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  font-size: 19px;
+}
+
+body.tablet-version .version-btn {
+  border-color: rgba(15, 94, 70, 0.28);
+  background: var(--green-soft);
+}
+
+body.tablet-version .nav {
+  gap: 6px;
+  padding-bottom: 12px;
+}
+
+body.tablet-version .nav-item {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 6px;
+  font-size: 14px;
+  gap: 4px;
+  border-radius: 14px;
+}
+
+body.tablet-version .card {
+  padding: 22px;
+}
+
+body.tablet-version .q-card {
+  padding: 24px 24px 22px;
+  border-radius: 24px;
+}
+
+body.tablet-version .stem {
+  font-size: 19px;
+  line-height: 2;
+}
+
+body.tablet-version .opt {
+  min-height: 54px;
+  padding: 14px 16px;
+  font-size: 16.5px;
+  border-radius: 16px;
+}
+
+body.tablet-version .blank-input {
+  min-height: 48px;
+  font-size: 17px;
+  padding: 10px 13px;
+}
+
+body.tablet-version .btn {
+  min-height: 46px;
+  padding-top: 11px;
+  padding-bottom: 11px;
+  font-size: 14.5px;
+}
+
+body.tablet-version .session-title {
+  font-size: 18px;
+}
+
+body.tablet-version .session-top-right {
+  gap: 8px;
+}
+
+body.tablet-version .scratch-toggle,
+body.tablet-version .timer {
+  min-height: 40px;
+  font-size: 13px;
+}
+
+body.tablet-version .palette {
+  gap: 8px;
+}
+
+body.tablet-version .palette-dot {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+body.tablet-version .scratch-title strong {
+  font-size: 18px;
+}
+
+body.tablet-version .scratch-title span {
+  font-size: 12.5px;
+}
+
+body.tablet-version .tool-btn {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 11px;
+}
+
+body.tablet-version .scratch-foot {
+  padding: 8px 14px 10px;
+  font-size: 11.5px;
+}
+
+body.tablet-version .scratch-head {
+  padding: 13px 14px 11px;
+}
+
+@media (min-width: 700px) {
+  body.tablet-version .scratch-panel {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: var(--tablet-scratch);
+    height: 100dvh;
+    border-left: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0;
+    transform: translateX(105%);
+    box-shadow: -12px 0 36px rgba(25, 40, 31, 0.14);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  body.tablet-version .scratch-panel.open {
+    transform: translateX(0);
+  }
+
+  body.tablet-version .scratch-tools {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  body.tablet-version.scratch-open #app {
+    max-width: none;
+    margin-left: 0;
+    margin-right: var(--tablet-scratch);
+    padding-left: 22px;
+    padding-right: 18px;
+  }
+}
+
+@media (max-width: 699px) {
+  body.tablet-version .version-btn {
+    display: none;
+  }
+
+  body.tablet-version.scratch-open #app {
+    margin-right: 0;
+  }
+}

@@ -2,11 +2,22 @@
 
 一个纯静态的高等数学期末复习网页，收录中国地质大学（北京）历年期末试卷，支持按题型刷题、整套模考、错题本、公式翻卡和 Apple Pencil 手写草稿纸。
 
+## 两个版本
+
+- **标准版**（电脑 / 手机通用）：`index.html`
+- **平板版**（iPad 专用分栏）：`tablet.html`
+
+平板版进入做题页后会自动展开右侧草稿纸，题目区与草稿纸始终左右分栏，触控按钮和题面字号也更大。页面顶部有切换按钮，可以随时在两个版本之间切换，并保留当前页面位置。
+
 ## 在线访问
 
 开启 GitHub Pages 后访问：
 
 `https://lichicold-eng.github.io/math-sprint/`
+
+平板版直达：
+
+`https://lichicold-eng.github.io/math-sprint/tablet.html`
 
 ## 题库内容
 

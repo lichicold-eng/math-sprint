@@ -8,6 +8,7 @@
   const BANK = window.QUESTION_BANK;
   const QUESTIONS = BANK.questions;
   const EXAMS = BANK.exams;
+  const IS_TABLET = Boolean(window.MATH_SPRINT_TABLET);
   const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
   const STORAGE_KEY = 'cugb-math-sprint-v1';
   const DAY_MS = 24 * 60 * 60 * 1000;
@@ -523,6 +524,7 @@
       runtime.activePointerId = null;
       scratchStatusText(runtime.strokes.length ? `${runtime.strokes.length} 笔` : '');
       if (runtime.scratchOpen) resizeScratchCanvas();
+      if (IS_TABLET && !runtime.scratchOpen) openScratch();
     }
   }
 
@@ -832,9 +834,10 @@
       <div class="topbar-row">
         <div class="brand-logo" aria-hidden="true">数</div>
         <div class="brand-text">
-          <div class="brand-title">高等数学期末冲刺<small>${escapeHtml(BANK.meta.school)}</small></div>
+          <div class="brand-title">高等数学期末冲刺<small>${escapeHtml(BANK.meta.school)}${IS_TABLET ? ' · 平板版' : ''}</small></div>
           <div class="brand-sub">${escapeHtml(info.label)}</div>
         </div>
+        <button type="button" class="icon-btn version-btn" data-action="switch-version" aria-label="${IS_TABLET ? '切换到标准版' : '切换到平板版'}" title="${IS_TABLET ? '切换到标准版' : '切换到平板版'}">${IS_TABLET ? '🖥️' : '📱'}</button>
         <button type="button" class="icon-btn" data-action="open-help" aria-label="使用说明" title="使用说明">❓</button>
         <button type="button" class="icon-btn" data-action="open-settings" aria-label="设置" title="设置">⚙️</button>
       </div>
@@ -1884,6 +1887,7 @@
     switch (action) {
       case 'open-settings': openSettings(); break;
       case 'open-help': openHelp(); break;
+      case 'switch-version': location.href = `${IS_TABLET ? 'index.html' : 'tablet.html'}${location.hash || ''}`; break;
       case 'close-modal': closeModal(); break;
       case 'close-modal-backdrop':
         if (event.target.classList.contains('modal-backdrop')) closeModal();
