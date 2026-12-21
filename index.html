@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0f5e46">
+  <title>高等数学期末冲刺 · 中国地质大学（北京）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f5e46'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='white' font-family='serif'%3E%E6%95%B0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/style.css?v=20270112">
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- 草稿纸：固定在页面右侧（横屏）或底部（竖屏），不随做题区重绘 -->
+  <aside id="scratch-panel" class="scratch-panel" aria-hidden="true">
+    <div class="scratch-head">
+      <div class="scratch-title">
+        <strong>草稿纸</strong>
+        <span id="scratch-sub">当前题目</span>
+      </div>
+      <div class="scratch-tools">
+        <button type="button" class="tool-btn active" data-action="scratch-tool" data-tool="pen" id="tool-pen">✏️ 笔</button>
+        <button type="button" class="tool-btn" data-action="scratch-tool" data-tool="eraser" id="tool-eraser">橡皮</button>
+        <button type="button" class="tool-btn" data-action="scratch-undo">撤销</button>
+        <button type="button" class="tool-btn" data-action="scratch-clear">清空</button>
+        <button type="button" class="tool-btn close" data-action="scratch-close">收起</button>
+      </div>
+    </div>
+    <div class="scratch-canvas-wrap" id="scratch-canvas-wrap">
+      <canvas id="scratch-canvas"></canvas>
+    </div>
+    <div class="scratch-foot">
+      <span id="scratch-hint">Apple Pencil 书写 · 每道题独立保存</span>
+      <span id="scratch-status"></span>
+    </div>
+  </aside>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script src="js/bank.js?v=20261221"></script>
+  <script src="js/papers/02.js?v=20261221"></script>
+  <script src="js/papers/03.js?v=20261221"></script>
+  <script src="js/papers/04.js?v=20261221"></script>
+  <script src="js/papers/05.js?v=20261221"></script>
+  <script src="js/papers/06.js?v=20261221"></script>
+  <script src="js/papers/07.js?v=20261221"></script>
+  <script src="js/papers/08.js?v=20261221"></script>
+  <script src="js/app.js?v=20261221"></script>
+</body>
+</html>

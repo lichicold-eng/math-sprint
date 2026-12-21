@@ -1,0 +1,20 @@
+# 原始试卷、转换中间文件和本地运行产物，不随网页代码公开
+source/
+_pylibs/
+preview/
+_screens/
+
+# 本地服务日志与 PID
+.server.*.log
+.server.pid
+
+# 临时测试脚本
+_test*.mjs
+_shot*.mjs
+_interact*.mjs
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
